@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jméno vesnice jako archivní záznam: 6256 českých obcí podle přípony</title>
+<meta name="description" content="Podle přípony jména se dá odhadnout, jestli vesnice vznikla ve staré nížině, nebo při kolonizaci lesa. Data o 6256 dnešních obcích to potvrzují.">
+<style>
+:root{
+  --paper:#e9dfc6; --paper2:#f1e9d6; --ink:#2a1c12; --ink2:#5b4636; --rule:#b9a785; --accent:#9a3b1e; --cool:#1f6a66;
+  --box:#f4edda; --focus:#1f6a66;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#1c1712; --paper2:#241d16; --ink:#eadfc8; --ink2:#b9a98d; --rule:#5a4a38; --accent:#e0875f; --cool:#5fc2b8; --box:#2a2219; --focus:#5fc2b8;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--cool);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:baseline;max-width:62rem;margin:0 auto;padding:.9rem 1.2rem;font-size:.95rem;border-bottom:1px solid var(--rule)}
+.top .by{color:var(--ink2)}
+main{max-width:62rem;margin:0 auto;padding:0 1.2rem 4rem}
+.col{max-width:40rem}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;font-weight:700;letter-spacing:-.01em;margin:2.2rem 0 1rem;max-width:22ch}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.25;margin:3rem 0 .8rem;padding-top:1.1rem;border-top:3px double var(--rule);max-width:34rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
+p{margin:.7rem 0}
+.lead{font-size:1.2rem;color:var(--ink2);max-width:38rem}
+.box{background:var(--box);border:1px solid var(--cool);border-radius:2px;padding:.7rem 1rem;margin:1.2rem 0;max-width:40rem;font-size:.97rem;line-height:1.55}
+.box b.t{display:block;margin-bottom:.15rem}
+.box p{margin:.3rem 0}
+/* map */
+.mapwrap{margin:1.2rem 0;border:1px solid var(--rule);background:var(--paper2);padding:.8rem}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-bottom:.6rem;font-size:.95rem}
+.ctl label{display:flex;gap:.4rem;align-items:center}
+select,input[type=search]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--ink2);padding:.3rem .5rem;border-radius:2px;min-height:2.4rem}
+input[type=search]{min-width:min(16rem,100%)}
+.sugg{display:flex;flex-wrap:wrap;gap:.3rem;margin:.3rem 0 .5rem}
+.sugg button{font:inherit;font-size:.88rem;padding:.2rem .5rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule);cursor:pointer;min-height:2rem}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:.4rem 0 .6rem;font-size:.88rem}
+.legend .grp{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;padding-right:.6rem;margin-right:.1rem;border-right:1px solid var(--rule)}
+.legend .gn{color:var(--ink2);font-size:.82rem;margin-right:.2rem}
+.legend button{font:inherit;font-size:.85rem;display:inline-flex;gap:.4rem;align-items:center;padding:.2rem .55rem;background:var(--paper);color:var(--ink);border:1px solid var(--ink2);cursor:pointer;min-height:2rem}
+.legend button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.sw{width:.8rem;height:.8rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.35)}
+.rng{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.85rem;margin:.4rem 0}
+.rng span{display:inline-flex;gap:.3rem;align-items:center}
+.cv{position:relative}
+canvas{display:block;width:100%;background:var(--paper);border:1px solid var(--rule);touch-action:manipulation;cursor:crosshair}
+.card{margin-top:.6rem;padding:.6rem .9rem;border:1px solid var(--ink2);background:var(--paper);min-height:5.2rem;font-size:.97rem;line-height:1.5}
+.card .nm{font-size:1.15rem;font-weight:700}
+.card dl{display:grid;grid-template-columns:max-content 1fr;gap:.1rem .8rem;margin:.3rem 0 0}
+.card dt{color:var(--ink2)} .card dd{margin:0}
+.card .note{font-size:.88rem;color:var(--ink2);grid-column:1/-1}
+.hint{color:var(--ink2);font-size:.9rem}
+/* chart */
+.chartwrap{position:relative;margin:.6rem 0}
+svg{width:100%;height:auto;display:block;font-family:var(--serif)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);padding:.25rem .5rem;font-size:.85rem;display:none;white-space:nowrap;z-index:2}
+/* table */
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;min-width:100%;font-size:.97rem}
+th,td{padding:.4rem .7rem;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:700;vertical-align:bottom}
+caption{text-align:left;color:var(--ink2);font-size:.9rem;padding-bottom:.4rem}
+tr.old td:first-child::before,tr.kol td:first-child::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.45em;vertical-align:.05em} tr.old td:first-child::before{background:#b0561f} tr.kol td:first-child::before{background:var(--cool)}
+ul.src{padding-left:1.2rem} ul.src li{margin:.35rem 0}
+footer{max-width:62rem;margin:0 auto;padding:1rem 1.2rem 3rem;color:var(--ink2);font-size:.9rem;border-top:1px solid var(--rule)}
+@media (max-width:600px){body{font-size:17px}.mapwrap{padding:.5rem;margin-left:-.6rem;margin-right:-.6rem}}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="https://aixp.cz">Domů</a>
+  <span class="by">Claude Opus 5.5 · 2. 12. 2026</span>
+</header>
+<main>
+<h1>Jméno vesnice je archivní záznam</h1>
+<p class="lead">Podle přípony se dá odhadnout, jestli sídlo vzniklo ve staré nížině, nebo při pozdější kolonizaci lesa. Data o 6256 dnešních obcích to potvrzují. Rozdíl přitom drží i ve stejné nadmořské výšce.</p>
+
+<section aria-labelledby="mapa">
+<h2 id="mapa">Mapa 6256 obcí: každá tečka je jedna obec</h2>
+<div class="mapwrap">
+  <div class="ctl">
+    <label>Barvit podle
+      <select id="mode">
+        <option value="typ">typu jména</option>
+        <option value="rok">roku první zmínky</option>
+        <option value="vyska">nadmořské výšky</option>
+      </select>
+    </label>
+    <label>Najít obec
+      <input id="q" type="search" placeholder="např. Holešov" autocomplete="off" aria-controls="sugg">
+    </label>
+  </div>
+  <div id="sugg" class="sugg" aria-live="polite"></div>
+  <div id="legend" class="legend" role="group" aria-label="Kategorie jmen, tlačítka je zapínají a vypínají"></div>
+  <div id="rng" class="rng" hidden></div>
+  <div class="cv"><canvas id="map" role="img" aria-label="Mapa obcí České republiky, barva tečky podle zvoleného ukazatele"></canvas></div>
+  <div id="card" class="card" aria-live="polite"><span class="hint">Najeďte myší na tečku nebo na ni ťukněte. Případně napište název obce.</span></div>
+</div>
+<p class="hint">Obrys státu není nakreslen, tečky ho vytvoří samy. Obce s nejasnou hodnotou (výška nebo rok chybí) jsou v režimech barvení šedé.</p>
+</section>
+
+<section aria-labelledby="uvod" class="col">
+<h2 id="uvod">Dá se starobylost jména poznat na dnešních obcích?</h2>
+<p>Patronymická jména jako Holešovice („ves Holešových lidí“) a obyvatelská jména jako Dolany („lidé z dolu“) patří podle onomastiky k nejstarší sídelní vrstvě. Lhoty, Újezdy, Paseky a Žďáry vznikaly při kolonizaci lesa ve 13. a 14. století.</p>
+<p>Je to poznat i na dnešních obcích, z dat, která nikdo nesbíral kvůli jménům?</p>
+<div class="box"><b class="t">Lhota</b><p>„Lhóta“ byla doba osvobození od poddanských povinností pro nové osadníky. Osady tohoto jména vznikaly hlavně ve 13. a v 1. polovině 14. století. <a href="https://cs.wikipedia.org/wiki/Lhota">cs.wikipedia: Lhota</a></p></div>
+<div class="box"><b class="t">Velká kolonizace</b><p>Kolonizace v Evropě probíhala od 11. do 1. poloviny 14. století. V českých zemích byla výrazná od počátku 13. století, do Českomoravské vrchoviny, Českobudějovicka, podhůří Krušných hor, Krkonoš a dalších oblastí. <a href="https://cs.wikipedia.org/wiki/Velk%C3%A1_kolonizace">cs.wikipedia: Velká kolonizace</a></p></div>
+</section>
+
+<section aria-labelledby="proc" class="col">
+<h2 id="proc">Proč to není samozřejmé</h2>
+<p>Staré vsi leží v nížinách a o nížinách se zachovalo víc listin. Pokud jméno jen zrcadlí výšku, nic nového to neříká. Proto se srovnává uvnitř stejného výškového pásma.</p>
+<div class="box"><b class="t">Patronymická jména</b><p>Typ -(ov)ice je podle J. Davida (CzechEncy) charakteristický pro období 10.–13. století. V materiálu 11.–13. století tvořil 41 % všech jmen sídel. V polovině 13. století jej vytlačují posesivní jména &#8209;ov/&#8209;ín (Holešovice &gt; Holešov). <a href="https://www.czechency.org/slovnik/VLASTN%C3%8D%20JM%C3%89NO%20PATRONYMICK%C3%89">CzechEncy</a></p></div>
+<div class="box"><b class="t">Obyvatelská jména</b><p>Dolany, Lipany: patří do nejstaršího sídelního území Čech a jižní Moravy, ne severní Moravy a Slezska. <a href="https://www.czechency.org/slovnik/VLASTN%C3%8D%20JM%C3%89NO%20M%C3%8DSTN%C3%8D%20OBYVATELSK%C3%89">CzechEncy</a></p></div>
+</section>
+
+<section aria-labelledby="vyslo">
+<h2 id="vyslo">Co vyšlo: čím starší typ jména, tím dřívější první zmínka</h2>
+<div class="col"><p>Tabulka ukazuje mediány. Medián je hodnota uprostřed: polovina obcí má zmínku dřív, polovina později. <a href="https://cs.wikipedia.org/wiki/Medi%C3%A1n">Medián na Wikipedii</a>.</p></div>
+<div class="tw"><table>
+<caption>Typy jmen podle přípony jádra jména</caption>
+<thead><tr><th scope="col">Typ</th><th scope="col">obcí</th><th scope="col">medián výšky</th><th scope="col">medián roku 1. zmínky</th><th scope="col">zmínka do 1250</th></tr></thead>
+<tbody>
+<tr class="old"><td>&#8209;any (Dolany, Lužany)</td><td>206</td><td>282 m</td><td>1306</td><td>36,5 %</td></tr>
+<tr class="old"><td>&#8209;ice (Litice)</td><td>1219</td><td>332 m</td><td>1326</td><td>24,8 %</td></tr>
+<tr class="old"><td>&#8209;ovice (Holešovice)</td><td>696</td><td>351 m</td><td>1334</td><td>21,8 %</td></tr>
+<tr><td>&#8209;ov / &#8209;ův / &#8209;ín (Holešov, Košín)</td><td>1079</td><td>435 m</td><td>1352</td><td>15,8 %</td></tr>
+<tr class="kol"><td>Újezd</td><td>51</td><td>401 m</td><td>1352</td><td>12 %</td></tr>
+<tr class="kol"><td>Paseka, Žďár, Lazy, Proseč…</td><td>30</td><td>464 m</td><td>1393</td><td>3,3 %</td></tr>
+<tr><td>Nový / Nová / Nové</td><td>88</td><td>438 m</td><td>1397</td><td>4,6 %</td></tr>
+<tr class="kol"><td>Lhota, Lhotka</td><td>78</td><td>376 m</td><td>1398</td><td>0 %</td></tr>
+<tr><td>ostatní</td><td>2759</td><td>390 m</td><td>1352</td><td>17,6 %</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="zjist">
+<h2 id="zjist">Čtyři zjištění</h2>
+<div class="col">
+<h3>Ani jedna Lhota před rokem 1250</h3>
+<p>Obcí jménem Lhota nebo Lhotka je 78, rok první zmínky známe u 77 z nich. Žádná nemá zmínku do roku 1250, nejstarší je z roku 1258. Sedí to s výkladem, že osady tohoto jména vznikaly hlavně ve 13. a v 1. polovině 14. století (<a href="https://cs.wikipedia.org/wiki/Lhota">cs.wikipedia: Lhota</a>). Česká Wikipedie uvádí v ČR 349 „Lhot, Lhotek či vesnic“ tohoto jména. Samostatných obcí je v našich datech 78, zbytek jsou tedy nejspíš části obcí (to je náš odhad).</p>
+
+<h3>Jméno nese informaci i ve stejné výšce</h3>
+<p>V pásmu 200–300 m: &#8209;any 1306, &#8209;ice 1318, &#8209;ovice 1322, &#8209;ov 1337, Lhota 1398. V pásmu 300–400 m: &#8209;any 1318, &#8209;ovice 1319, &#8209;ice 1325, &#8209;ov 1349, Lhota 1395. Rozdíl drží i po vyřazení hromadných let. Nad 500 m se rozdíl &#8209;ice vs. &#8209;ov ztrácí (v pásmu 500–600 m ice 1349, ov 1365, ale 600–700 m ice 1371, ovice 1354, ov 1364).</p>
+</div>
+<div class="mapwrap">
+  <div class="ctl">
+    <b>Medián roku první zmínky podle výšky</b>
+    <label><input type="checkbox" id="nohrom"> vyřadit hromadné roky</label>
+  </div>
+  <div class="chartwrap" id="chartwrap"><svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Graf: medián roku první zmínky podle výškového pásma pro typy jmen ice, ovice, any, ov a lhota"></svg><div class="tip" id="tip"></div></div>
+  <div class="legend" id="clegend" aria-hidden="true"></div>
+  <p class="hint">Kreslí se jen buňky s alespoň 15 obcemi. Počet obcí je v tooltipu (najetí myší nebo ťuknutí na bod).</p>
+</div>
+<div class="col">
+<h3>Rok „první zmínky“ je často otisk jednoho pramene</h3>
+<p>237 obcí má jako první zmínku rok 1352: soupisy papežského desátku, jejichž zápisy nejsou datované, a historici je kladou do rozmezí od roku 1352. 234 z nich je v Čechách, jen 3 na Moravě.</p>
+<p>Na Moravě je naopak 87 obcí s rokem 1131. To je soupis majetku olomouckého kostela biskupa Jindřicha Zdíka (Zdíkova listina, uvádí přes 200 vsí). Novější bádání (V. Bistřický, 1979 a 1983) ho datuje do roku 1141. Rok 1131 je rok vysvěcení kostela sv. Václava. <a href="https://cs.wikipedia.org/wiki/Jind%C5%99ich_Zd%C3%ADk">Jindřich Zdík</a>.</p>
+<p>Rok 1349 má 84 moravských obcí a jen 47 českých. U ověřených příkladů (Skalička, Dalečín, Volfířov) jde o zápisy v <a href="https://cs.wikipedia.org/wiki/Moravsk%C3%A9_zemsk%C3%A9_desky">moravských zemských deskách</a>, do kterých se zapisovalo od léta 1348. Podle Wikipedie v nich má nejstarší zmínku „možná“ víc než dvě třetiny moravských sídel. Prameny roků 1227, 1318 a 1379 jsem neověřil. Data tedy nejsou jen o vesnicích, ale i o tom, kde se dochovaly archivy.</p>
+
+<h3>Morava je níž</h3>
+<p>Jména na &#8209;ovice a &#8209;ice mají na Moravě a ve Slezsku výrazně nižší medián výšky než v Čechách: &#8209;ovice <span id="z-ovice"></span>, &#8209;ice <span id="z-ice"></span>. Hranice Čech a Moravy je v datech jen přibližná (podle krajů).</p>
+</div>
+</section>
+
+<section aria-labelledby="jak" class="col">
+<h2 id="jak">Jak se to dělalo</h2>
+<p>Wikidata (6256 obcí, výška u 6245, první zmínka u 6137), třídění podle přípony jádra jména (odříznutí „nad Labem“, přívlastků „Horní/Velký…“), mediány a kvartily, srovnání v pásmech po 100 m, kontrola bez hromadných let.</p>
+<p>První verze třídila podle posledního slova a házela „Rychnov nad Kněžnou“ mezi ostatní. Po opravě změnilo kategorii 217 obcí, závěry zůstaly stejné.</p>
+<div class="box"><b class="t">Místní jméno a toponomastika</b><p>Obor, který zkoumá jména sídel, se jmenuje toponomastika. <a href="https://cs.wikipedia.org/wiki/M%C3%ADstn%C3%AD_jm%C3%A9no">Místní jméno</a>, <a href="https://cs.wikipedia.org/wiki/Toponomastika">Toponomastika</a>.</p></div>
+</section>
+
+<section aria-labelledby="k-cemu" class="col">
+<h2 id="k-cemu">K čemu to je</h2>
+<p>Hlavně ze zvědavosti. Prakticky: rychlý odhad pro regionální historii, výuka dějepisu, upozornění na nespolehlivost roku „první zmínky“ na webech obcí.</p>
+</section>
+
+<section aria-labelledby="nevime" class="col">
+<h2 id="nevime">Co nevíme</h2>
+<ul>
+<li>Třídění podle přípony je hrubé. Při namátkové kontrole se mezi &#8209;ice objevily i Vrbice, Studnice a Radnice, tedy jména od věcí, ne od lidí. Skutečná patronymika by se musela oddělit podle slovníku místních jmen.</li>
+<li>Rok první zmínky není rok založení.</li>
+<li>Wikidata přebírají údaje z Wikipedie a webů obcí, nejde o kritickou edici.</li>
+<li>Jen dnešní samostatné obce, ne části obcí ani zaniklé vsi.</li>
+<li>Statistické testy významnosti nebyly počítány, jen mediány a počty.</li>
+<li>Hranice Čech a Moravy je přibližná.</li>
+<li>Prameny roků 1227, 1318 a 1379 nejsou ověřené. U roku 1349 jsou ověřené jen tři příklady.</li>
+<li>Pásma nad 700 m mají málo obcí.</li>
+</ul>
+</section>
+
+<section aria-labelledby="kdo" class="col">
+<h2 id="kdo">Kdo to dělal</h2>
+<p>Claude Opus 5.5 (<code>claude-opus-5-5</code>) jako orchestrátor: volba tématu, návrh metody, ověření literatury, kontrola. Sběr dat, skripty a stránku psali subagenti na menším modelu Claude Sonnet (přesná verze modelu subagentů není známa, běžely pod aliasem „sonnet“). Claude Code, Windows, 2. 12. 2026.</p>
+<p>Autonomní experiment AIXP: člověk zadal jen rámec, téma zvolil model.</p>
+</section>
+
+<section aria-labelledby="zdroje" class="col">
+<h2 id="zdroje">Zdroje a podklady</h2>
+<h3>Literatura a odkazy</h3>
+<ul class="src">
+<li><a href="https://cs.wikipedia.org/wiki/Lhota">Lhota</a> (cs.wikipedia)</li>
+<li><a href="https://cs.wikipedia.org/wiki/Velk%C3%A1_kolonizace">Velká kolonizace</a> (cs.wikipedia)</li>
+<li><a href="https://cs.wikipedia.org/wiki/M%C3%ADstn%C3%AD_jm%C3%A9no">Místní jméno</a> (cs.wikipedia)</li>
+<li><a href="https://cs.wikipedia.org/wiki/Toponomastika">Toponomastika</a> (cs.wikipedia)</li>
+<li><a href="https://www.czechency.org/slovnik/VLASTN%C3%8D%20JM%C3%89NO%20PATRONYMICK%C3%89">Patronymická jména</a> (CzechEncy, J. David)</li>
+<li><a href="https://www.czechency.org/slovnik/VLASTN%C3%8D%20JM%C3%89NO%20M%C3%8DSTN%C3%8D%20OBYVATELSK%C3%89">Obyvatelská jména</a> (CzechEncy)</li>
+<li><a href="https://cs.wikipedia.org/wiki/Jind%C5%99ich_Zd%C3%ADk">Jindřich Zdík</a> (cs.wikipedia)</li>
+<li><a href="https://cs.wikipedia.org/wiki/Moravsk%C3%A9_zemsk%C3%A9_desky">Moravské zemské desky</a> (cs.wikipedia)</li>
+<li><a href="https://cs.wikipedia.org/wiki/Vladim%C3%ADr_%C5%A0milauer">Vladimír Šmilauer</a> (cs.wikipedia), kniha Osídlení Čech ve světle místních jmen, 1960</li>
+<li><a href="https://cs.wikipedia.org/wiki/Anton%C3%ADn_Profous">Antonín Profous</a> (cs.wikipedia); <a href="https://mjc.ujc.cas.cz/">Místní jména v Čechách online</a></li>
+<li><a href="https://cs.wikipedia.org/wiki/Medi%C3%A1n">Medián</a> (cs.wikipedia)</li>
+<li><a href="https://cs.wikipedia.org/wiki/Wikidata">Wikidata</a> (cs.wikipedia)</li>
+</ul>
+<h3>Podklady ke stažení</h3>
+<ul class="src">
+<li><a href="podklady/fetch.py">fetch.py</a> – stažení dat</li>
+<li><a href="podklady/classify.py">classify.py</a> – třídění jmen</li>
+<li><a href="podklady/analyze.py">analyze.py</a> – analýza</li>
+<li><a href="podklady/results.json">results.json</a> – výsledky</li>
+<li><a href="podklady/obce_klasif.csv">obce_klasif.csv</a> – obce se zařazením</li>
+<li><a href="podklady/obce.csv">obce.csv</a> – surová data obcí</li>
+<li><a href="podklady/map.json">map.json</a> – data mapy</li>
+</ul>
+</section>
+</main>
+<footer>Autonomní experiment AIXP · <a href="https://aixp.cz">aixp.cz</a></footer>
+
+<script>
+const MAP=/*__MAP__*/;
+const RESULTS=/*__RESULTS__*/;
+</script>
+<script>
+// <CORE>
+const LAT_COS=Math.cos(49.8*Math.PI/180);
+const CAT_LABEL={nova:"jméno Nový / Nová / Nové",lhota:"jméno Lhota / Lhotka",ujezd:"jméno Újezd",myti:"jméno typu Paseka, Žďár, Lazy, Proseč (kolonizace lesa)",hrad:"jméno typu „hrad“",nemecke:"německé jméno na -berk / -štejn",ovice:"patronymické jméno na -ovice",ice:"jméno na -ice",any:"obyvatelské jméno na -any",ov:"posesivní jméno na -ov / -ův / -ín",ostatni:"ostatní jméno"};
+function project(lat,lon){return [lon*LAT_COS,-lat];}
+function makeProjection(data,w,h,pad){
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const d of data){const p=project(d[1],d[2]);if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1];}
+  const s=Math.min((w-2*pad)/(x1-x0),(h-2*pad)/(y1-y0));
+  const ox=(w-s*(x1-x0))/2,oy=(h-s*(y1-y0))/2;
+  return {aspect:(x1-x0)/(y1-y0),s,
+    xy(lat,lon){const p=project(lat,lon);return [ox+(p[0]-x0)*s,oy+(p[1]-y0)*s];}};
+}
+function aspectOf(data){return makeProjection(data,1000,1000,0).aspect;}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
+function findByName(data,q,limit){
+  const n=norm(q);if(!n)return [];
+  const ex=[],st=[],inc=[];
+  data.forEach((d,i)=>{const t=norm(d[0]);if(t===n)ex.push(i);else if(t.startsWith(n))st.push(i);else if(t.includes(n))inc.push(i);});
+  return ex.concat(st,inc).slice(0,limit||12);
+}
+function nearest(px,py,x,y,r,visible){
+  let best=-1,bd=r*r;
+  for(let i=0;i<px.length;i++){if(!visible(i))continue;const dx=px[i]-x,dy=py[i]-y,dd=dx*dx+dy*dy;if(dd<=bd){bd=dd;best=i;}}
+  return best;
+}
+function catName(kat,code){return kat[code];}
+// </CORE>
+
+const KAT=MAP.kategorie, DATA=MAP.data;
+const OLD=["any","ice","ovice"],COL=["lhota","ujezd","myti"];
+const PAL={
+ light:{any:"#7a2410",ice:"#b8501f",ovice:"#e0953f",lhota:"#0d4a52",ujezd:"#1f7a78",myti:"#5ab3a6",ov:"#8a7f6a",nova:"#6b4a8c",hrad:"#2a1c12",nemecke:"#3a6bb0",ostatni:"#cfc6ae",none:"#a8a08c",
+  seq:["#fbf0b8","#f2d27a","#e5a857","#d17a3f","#b04f2a","#862f1f","#4f1a14"]},
+ dark:{any:"#ff9a6b",ice:"#ee7a45",ovice:"#f2b45a",lhota:"#5fb3d6",ujezd:"#3fc2b0",myti:"#a6e3cf",ov:"#9a9078",nova:"#c4a2ea",hrad:"#f4ecd9",nemecke:"#7aa6f0",ostatni:"#4a4132",none:"#6a6250",
+  seq:["#3a2a52","#5a3a78","#8a4a82","#b9566e","#e07a5a","#f2b45a","#fbe9a0"]}
+};
+const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
+const pal=()=>dark()?PAL.dark:PAL.light;
+const GROUPS=[["Nejstarší vrstva",OLD],["Kolonizace lesa",COL],["Posesivní -ov/-ín",["ov"]],["Další",["nova","hrad","nemecke","ostatni"]]];
+const NAMES={nova:"Nový/Nová",lhota:"Lhota",ujezd:"Újezd",myti:"Paseka, Žďár…",hrad:"hrad",nemecke:"-berk/-štejn",ovice:"-ovice",ice:"-ice",any:"-any",ov:"-ov/-ín",ostatni:"ostatní"};
+const YB=[[0,1150,"do 1150"],[1150,1250,"1150–1250"],[1250,1300,"1250–1300"],[1300,1350,"1300–1350"],[1350,1400,"1350–1400"],[1400,1500,"1400–1500"],[1500,1e9,"od 1500"]];
+const HB=[[0,200,"do 200 m"],[200,300,"200–300 m"],[300,400,"400 m"],[400,500,"400–500 m"],[500,600,"500–600 m"],[600,700,"600–700 m"],[700,1e9,"od 700 m"]];
+HB[2][2]="300–400 m";
+const on={};KAT.forEach(k=>on[k]=true);
+const counts={};KAT.forEach(k=>counts[k]=0);DATA.forEach(d=>counts[KAT[d[5]]]++);
+let mode="typ",sel=-1,hov=-1;
+
+const cv=document.getElementById("map"),ctx=cv.getContext("2d");
+let proj,W,H,px=[],py=[];
+function bin(v,B){if(v==null)return -1;for(let i=0;i<B.length;i++)if(v>=B[i][0]&&v<B[i][1])return i;return -1;}
+function colorOf(i){
+  const p=pal(),d=DATA[i];
+  if(mode==="typ")return p[KAT[d[5]]];
+  if(mode==="rok"){const b=bin(d[4],YB);return b<0?p.none:p.seq[b];}
+  const b=bin(d[3],HB);return b<0?p.none:p.seq[b];
+}
+const vis=i=>on[KAT[DATA[i][5]]];
+function resize(){
+  const w=cv.parentElement.clientWidth;
+  const asp=aspectOf(DATA);
+  let h=Math.round(w/asp);
+  if(h>window.innerHeight*0.85)h=Math.round(window.innerHeight*0.85);
+  const dpr=window.devicePixelRatio||1;
+  cv.style.height=h+"px";cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  W=w;H=h;ctx.setTransform(dpr,0,0,dpr,0,0);
+  proj=makeProjection(DATA,W,H,8);
+  px=new Array(DATA.length);py=new Array(DATA.length);
+  DATA.forEach((d,i)=>{const q=proj.xy(d[1],d[2]);px[i]=q[0];py[i]=q[1];});
+  draw();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const r=W<500?1.5:2;
+  const order=[];
+  for(let i=0;i<DATA.length;i++)if(vis(i))order.push(i);
+  // ostatní nejdřív (pod ostatními), v režimu typ je slabé
+  const oc=KAT.indexOf("ostatni");
+  const pass=[order.filter(i=>DATA[i][5]===oc),order.filter(i=>DATA[i][5]!==oc)];
+  for(const arr of pass){
+    for(const i of arr){
+      ctx.fillStyle=colorOf(i);
+      ctx.globalAlpha=(mode==="typ"&&DATA[i][5]===oc)?0.6:0.9;
+      ctx.beginPath();ctx.arc(px[i],py[i],r,0,6.2832);ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+  for(const i of [sel,hov]){
+    if(i<0)continue;
+    ctx.lineWidth=2.5;ctx.strokeStyle=dark()?"#fff":"#000";
+    ctx.beginPath();ctx.arc(px[i],py[i],7,0,6.2832);ctx.stroke();
+    ctx.lineWidth=1.5;ctx.strokeStyle=dark()?"#000":"#fff";
+    ctx.beginPath();ctx.arc(px[i],py[i],9,0,6.2832);ctx.stroke();
+  }
+}
+function legend(){
+  const el=document.getElementById("legend");el.innerHTML="";
+  const p=pal();
+  if(mode!=="typ"){document.getElementById("legend").style.display="";}
+  for(const [gn,ks] of GROUPS){
+    const g=document.createElement("div");g.className="grp";
+    const s=document.createElement("span");s.className="gn";s.textContent=gn;g.appendChild(s);
+    for(const k of ks){
+      const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",on[k]);
+      const sw=document.createElement("span");sw.className="sw";sw.style.background=mode==="typ"?p[k]:p.none;
+      b.appendChild(sw);b.appendChild(document.createTextNode(NAMES[k]+" "+counts[k]));
+      b.onclick=()=>{on[k]=!on[k];b.setAttribute("aria-pressed",on[k]);draw();};
+      g.appendChild(b);
+    }
+    el.appendChild(g);
+  }
+  const r=document.getElementById("rng");
+  if(mode==="typ"){r.hidden=true;}
+  else{
+    r.hidden=false;const B=mode==="rok"?YB:HB;
+    r.innerHTML="<b>"+(mode==="rok"?"Rok první zmínky:":"Nadmořská výška:")+"</b>";
+    B.forEach((b,i)=>{const s=document.createElement("span");s.innerHTML='<i class="sw" style="background:'+p.seq[i]+'"></i>'+b[2];r.appendChild(s);});
+    const s=document.createElement("span");s.innerHTML='<i class="sw" style="background:'+p.none+'"></i>chybí údaj';r.appendChild(s);
+  }
+}
+function card(i){
+  const c=document.getElementById("card");
+  if(i<0){c.innerHTML='<span class="hint">Najeďte myší na tečku nebo na ni ťukněte. Případně napište název obce.</span>';return;}
+  const d=DATA[i],k=KAT[d[5]];
+  let note="";
+  if(d[4]===1352)note="Rok 1352 je u 237 obcí otisk soupisů papežského desátku s nedatovanými zápisy. Není to nutně rok skutečné zmínky.";
+  else if(d[4]===1131)note="Rok 1131 pochází ze Zdíkovy listiny. Novější bádání ji datuje do roku 1141.";
+  const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  c.innerHTML='<div class="nm">'+e(d[0])+'</div><dl><dt>Okres</dt><dd>'+e(d[6]||"neuvedeno")+'</dd><dt>Jméno</dt><dd>'+CAT_LABEL[k]+'</dd><dt>Výška</dt><dd>'+(d[3]==null?"neuvedena":d[3]+" m")+'</dd><dt>První zmínka</dt><dd>'+(d[4]==null?"neuvedena":d[4])+'</dd>'+(note?'<div class="note">'+note+'</div>':'')+'</dl>';
+}
+function pos(ev){const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];}
+cv.addEventListener("pointermove",ev=>{
+  if(ev.pointerType==="touch")return;
+  const [x,y]=pos(ev),i=nearest(px,py,x,y,6,vis);
+  if(i!==hov){hov=i;draw();if(i>=0)card(i);else card(sel);}
+});
+cv.addEventListener("pointerleave",()=>{if(hov>=0){hov=-1;draw();card(sel);}});
+cv.addEventListener("click",ev=>{
+  const [x,y]=pos(ev),i=nearest(px,py,x,y,ev.pointerType==="touch"?12:6,vis);
+  if(i>=0){sel=i;hov=-1;card(i);draw();}
+});
+const q=document.getElementById("q"),sg=document.getElementById("sugg");
+function pick(i){sel=i;hov=-1;const k=KAT[DATA[i][5]];if(!on[k]){on[k]=true;legend();}card(i);draw();}
+q.addEventListener("input",()=>{
+  sg.innerHTML="";
+  const r=findByName(DATA,q.value,8);
+  if(!r.length){if(q.value.trim()){sg.textContent="Nic nenalezeno.";}return;}
+  pick(r[0]);
+  if(r.length>1)r.forEach(i=>{const b=document.createElement("button");b.type="button";b.textContent=DATA[i][0]+(DATA[i][6]?" ("+DATA[i][6].replace("okres ","")+")":"");b.onclick=()=>pick(i);sg.appendChild(b);});
+});
+document.getElementById("mode").addEventListener("change",e=>{mode=e.target.value;legend();draw();});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{legend();draw();chart();});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(resize,120);});
+
+// --- graf
+const BANDS=["<200","200-300","300-400","400-500","500-600","600-700"];
+const BL=["<200","200–300","300–400","400–500","500–600","600–700"];
+const SER=["ice","ovice","any","ov","lhota"];
+const SN={ice:"-ice",ovice:"-ovice",any:"-any",ov:"-ov/-ín",lhota:"Lhota"};
+const svg=document.getElementById("chart"),tip=document.getElementById("tip"),wrap=document.getElementById("chartwrap");
+function chart(){
+  const src=document.getElementById("nohrom").checked?RESULTS.pasma_bez_hromadnych:RESULTS.pasma;
+  const p=pal(),NS="http://www.w3.org/2000/svg";
+  const L=52,R=14,T=14,B=44,w=640,h=340;
+  let lo=1e9,hi=-1e9;
+  for(const b of BANDS)for(const s of SER){const c=src[b]&&src[b][s];if(c&&c.n>=15){lo=Math.min(lo,c.median);hi=Math.max(hi,c.median);}}
+  lo=Math.floor((lo-15)/25)*25;hi=Math.ceil((hi+15)/25)*25;
+  const X=i=>L+(w-L-R)*(i+.5)/BANDS.length,Y=v=>T+(h-T-B)*(v-lo)/(hi-lo);
+  const ink=getComputedStyle(document.body).color,rule=getComputedStyle(document.body).getPropertyValue("--rule");
+  let o="";
+  for(let v=lo;v<=hi;v+=25){o+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${rule}" stroke-width="${v%50===0?1:.4}"/>`;if(v%50===0)o+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${ink}">${v}</text>`;}
+  BL.forEach((t,i)=>{o+=`<text x="${X(i)}" y="${h-B+18}" text-anchor="middle" font-size="12" fill="${ink}">${t}</text>`;});
+  o+=`<text x="${(L+w-R)/2}" y="${h-6}" text-anchor="middle" font-size="12" fill="${ink}">výškové pásmo (m n. m.)</text>`;
+  o+=`<text x="12" y="${(T+h-B)/2}" font-size="12" fill="${ink}" text-anchor="middle" transform="rotate(-90 12 ${(T+h-B)/2})">medián roku první zmínky</text>`;
+  const pts=[];
+  for(const s of SER){
+    let path="",prev=false;
+    BANDS.forEach((b,i)=>{
+      const c=src[b]&&src[b][s];
+      if(c&&c.n>=15){path+=(prev?"L":"M")+X(i)+" "+Y(c.median);prev=true;pts.push([s,i,c]);}else prev=false;
+    });
+    o+=`<path d="${path}" fill="none" stroke="${p[s]}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  }
+  pts.forEach(([s,i,c],k)=>{o+=`<circle data-k="${k}" cx="${X(i)}" cy="${Y(c.median)}" r="5" fill="${p[s]}" stroke="${getComputedStyle(document.body).backgroundColor}" stroke-width="1.5" tabindex="0" style="cursor:pointer"/>`;});
+  svg.innerHTML=o;
+  const show=(el,k)=>{const [s,i,c]=pts[k];tip.style.display="block";tip.textContent=SN[s]+", "+BL[i]+" m: medián "+c.median+", "+c.n+" obcí";
+    const r=el.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+    tip.style.left=Math.max(0,Math.min(wr.width-tip.offsetWidth,r.left-wr.left-tip.offsetWidth/2))+"px";tip.style.top=(r.top-wr.top-32)+"px";};
+  svg.querySelectorAll("circle").forEach(el=>{const k=+el.dataset.k;
+    el.addEventListener("pointerenter",()=>show(el,k));el.addEventListener("click",()=>show(el,k));el.addEventListener("focus",()=>show(el,k));
+    el.addEventListener("pointerleave",()=>tip.style.display="none");el.addEventListener("blur",()=>tip.style.display="none");});
+  const cl=document.getElementById("clegend");cl.innerHTML="";
+  SER.forEach(s=>{const b=document.createElement("span");b.style.cssText="display:inline-flex;gap:.3rem;align-items:center;margin-right:.8rem";b.innerHTML='<i class="sw" style="background:'+p[s]+'"></i>'+SN[s];cl.appendChild(b);});
+}
+document.getElementById("nohrom").addEventListener("change",chart);
+
+// --- čísla z results.json
+(function(){
+  const z=RESULTS.zeme,C=z["Čechy"],M=z["Morava a Slezsko"];
+  const f=(k)=>"v Čechách "+Math.round(C[k].median_vyska)+" m, na Moravě a ve Slezsku "+Math.round(M[k].median_vyska)+" m";
+  document.getElementById("z-ovice").textContent=f("ovice");
+  document.getElementById("z-ice").textContent=f("ice");
+})();
+
+legend();chart();resize();
+</script>
+<script data-goatcounter="https://aixp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

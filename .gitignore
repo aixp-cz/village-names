@@ -1,0 +1,11 @@
+ABOUT_ME.*
+KICKOFF.md
+setup.sh
+setup.ps1
+.playwright-mcp/
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.impeccable/

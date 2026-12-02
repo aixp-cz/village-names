@@ -1,0 +1,6 @@
+SELECT (COUNT(DISTINCT ?o) AS ?n) (COUNT(DISTINCT ?oc) AS ?ncoord) (COUNT(DISTINCT ?oe) AS ?nelev) (COUNT(DISTINCT ?om) AS ?nmention) WHERE {
+  ?o wdt:P31 wd:Q5153359 .
+  OPTIONAL { ?o wdt:P625 ?c . BIND(?o AS ?oc) }
+  OPTIONAL { ?o wdt:P2044 ?e . BIND(?o AS ?oe) }
+  OPTIONAL { ?o wdt:P1249 ?m . BIND(?o AS ?om) }
+}
